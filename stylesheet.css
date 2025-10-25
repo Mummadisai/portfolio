@@ -1,0 +1,242 @@
+/* Custom properties for color palette */
+:root {
+    --primary-bg: #4A148C; /* Deep Purple */
+    --secondary-bg: #6A1B9A; /* Lighter Purple */
+    --text-color: #FFFFFF;
+    --light-shadow: #884FCF; /* Lighter shade for shadows */
+    --dark-shadow: #340E63; /* Darker shade for shadows */
+    --accent-color: #FFC107; /* Yellow/Amber for highlights */
+    --card-bg: #6A1B9A;
+    --neumorphic-color: #581894; /* Intermediate color for card surface */
+    }
+    
+    /* Global Styles and Reset */
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+    
+    body {
+    font-family: 'Poppins', sans-serif; /* Use a modern font */
+    background: linear-gradient(180deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+    color: var(--text-color);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    }
+    
+    /* --- Utility Classes --- */
+    .section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    }
+    
+    .section-subtitle {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: rgba(255, 255, 255, 0.7);
+    }
+    
+    /* --- Neumorphism Effect Mixin (Applied to Cards/Buttons) --- */
+    .neumorphic-card {
+    background: var(--neumorphic-color);
+    border-radius: 15px;
+    padding: 20px;
+    /* The key Neumorphism shadows */
+    box-shadow:
+    10px 10px 20px var(--dark-shadow),
+    -10px -10px 20px var(--light-shadow);
+    transition: all 0.3s ease;
+    }
+    
+    .neumorphic-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+    15px 15px 30px var(--dark-shadow),
+    -15px -15px 30px var(--light-shadow);
+    }
+    
+    /* --- Navigation Bar --- */
+    .navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(74, 20, 140, 0.8); /* Semi-transparent background */
+    backdrop-filter: blur(5px);
+    }
+    
+    .navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    }
+    
+    .navbar nav ul {
+    list-style: none;
+    display: flex;
+    }
+    
+    .navbar nav ul li a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 10px 20px;
+    font-weight: 500;
+    }
+    
+    /* --- Buttons --- */
+    .btn {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    /* Base Neumorphic styling for buttons */
+    box-shadow: 5px 5px 10px var(--dark-shadow), -5px -5px 10px var(--light-shadow);
+    }
+    
+    .btn-primary {
+    background-color: var(--accent-color);
+    color: var(--primary-bg);
+    }
+    
+    .btn-secondary {
+    background-color: var(--neumorphic-color);
+    color: var(--text-color);
+    }
+    
+    /* --- Hero Section --- */
+    .hero-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 20px;
+    }
+    
+    .hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    }
+    
+    .profile-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    /* Apply Neumorphic shadow to the circle */
+    background: var(--neumorphic-color);
+    box-shadow:
+    20px 20px 40px var(--dark-shadow),
+    -20px -20px 40px var(--light-shadow);
+    }
+    
+    /* --- About Section (Stats) --- */
+    .stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    }
+    
+    .stat-card {
+    width: 200px;
+    text-align: center;
+    /* Reuse the general Neumorphism style */
+   
+    }
+    
+    /* --- Skills Section --- */
+    .skills-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto 80px auto;
+    }
+    
+    .skill-group {
+    flex: 1;
+    /* Reuse the general Neumorphism style */
+   
+    }
+    
+    .skill-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    }
+    
+    .skill-tag {
+    background: var(--dark-shadow); /* Darker background for tags */
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    box-shadow: inset 2px 2px 5px #2A0A50, inset -2px -2px 5px #7047A3; /* Inset Neumorphism */
+    }
+    
+    /* --- Projects Section --- */
+    .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto 80px auto;
+    }
+    
+    .project-card {
+    /* Reuse the general Neumorphism style */
+    
+    /* Add project specific padding */
+    padding: 30px;
+    }
+    
+    /* --- Contact Section --- */
+    .contact-container {
+    display: flex;
+    max-width: 1000px;
+    margin: 0 auto 80px auto;
+    gap: 50px;
+    }
+    
+    .connect-info {
+    flex: 1;
+    }
+    
+    .contact-form {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    }
+    
+    .contact-form input,
+    .contact-form textarea {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: var(--neumorphic-color);
+    color: var(--text-color);
+    /* Soft inset shadow for the input fields */
+    box-shadow: inset 5px 5px 10px var(--dark-shadow), inset -5px -5px 10px var(--light-shadow);
+    }
+    
+    .contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+    }
+    
+    /* --- Footer --- */
+    footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
